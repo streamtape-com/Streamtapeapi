@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Streamtape Downloader</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{background:#0e1117;color:white;font-family:Arial;display:flex;justify-content:center;align-items:center;height:100vh;}
+.box{background:#161b22;padding:25px;border-radius:10px;width:100%;max-width:500px;}
+input,button{width:100%;padding:12px;border:none;border-radius:5px;margin-top:10px;font-size:16px;}
+input{background:#0d1117;color:white;}
+button{background:#238636;color:white;cursor:pointer;}
+video{width:100%;margin-top:15px;}
+</style>
+</head>
+
+<body>
+<div class="box">
+<h2>Streamtape Video Downloader</h2>
+
+<input id="link" placeholder="Paste Streamtape link">
+<button onclick="get()">Generate</button>
+
+<input id="result" readonly>
+<video id="player" controls></video>
+</div>
+
+<script>
+async function get(){
+  let url = document.getElementById("link").value;
+  let res = await fetch("api.php?url="+encodeURIComponent(url));
+  let data = await res.text();
+  document.getElementById("result").value=data;
+  document.getElementById("player").src=data;
+}
+</script>
+
+</body>
+</html>
